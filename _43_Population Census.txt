@@ -1,0 +1,12 @@
+-- inner join =>combining the records of two tables on the matching values in  field common to both tables 
+-- one record of first table  is matched with all the records of 2nd table  
+-- when join condtion is matched 
+-- eg
+-- city1 ->country1
+-- city1 ->coutry2
+
+select sum(c.population) 
+from city as c 
+join country as co on c.countrycode=co.code
+where co.continent='Asia'
+;

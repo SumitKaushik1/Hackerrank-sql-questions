@@ -1,0 +1,36 @@
+/*
+Enter your query here.
+hacker_id and name of hackers who achieved full scores for more than one challenge.
+Order your output in descending order by the total number of challenges in which the hacker earned a full score.
+ If more than one hacker received full scores in same number of challenges, then sort them by ascending hacker_id.
+*/
+
+-- select   s.submission_id,s.hacker_id,s.challenge_id,s.score,c.difficulty_level,d.score
+
+ -- select 
+-- s.hacker_id,s.score
+
+
+
+
+/*select s.hacker_id,
+from submissions s
+join challenges c using(challenge_id)
+join difficulty d using (difficulty_level)
+where s.score=d.score
+group by s.hacker_id,s.score
+having count(*)>1
+-- order by s.hacker_id
+;*/
+
+
+select h.hacker_id,h.name
+from submissions s
+join hackers h using(hacker_id) 
+join challenges c using(challenge_id)
+join difficulty d using (difficulty_level)
+where s.score=d.score
+group by h.hacker_id,h.name
+having count(*)>1
+order by count(*) desc,h.hacker_id asc
+;

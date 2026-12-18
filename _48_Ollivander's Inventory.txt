@@ -1,0 +1,36 @@
+/*
+Enter your query here.
+SELECT c.id, d.age, c.coins_needed, c.power
+FROM (
+    SELECT a.code, a.power, b.age, MIN(a.coins_needed) AS coins_needed
+    FROM Wands AS a
+    JOIN Wands_Property AS b ON a.Code = b.Code
+    WHERE b.is_evil = 0 
+    GROUP BY a.code, a.power, b.age
+) AS d
+JOIN Wands AS c ON c.code = d.code AND c.power = d.power AND c.coins_needed = d.coins_needed
+ORDER BY d.power DESC, d.age DESC; 
+
+where w_p.is_evil=0;-- wand should be non evil so is_evil=0 that comes in the non evil ,is_evil=1 that comes in evil
+group by w_t.code,w_t.power,w_p.age;
+
+*/
+
+
+select wands.id,inner_table.age,inner_table.coins,inner_table.power
+from 
+( -- in this you have got the code,power ,age in that group minimum coins needed but now they need id so for that you can further join to wands table for just taking the information of id and join condition would be code,power ,age
+-- in that minimum coins needed
+select w_t.code as code,w_t.power as power,w_p.age as age ,min(w_t.coins_needed) as coins
+from wands w_t inner join  wands_property w_p using(code)
+where w_p.is_evil=0 -- wand should be non evil so is_evil=0 that comes in the non evil ,is_evil=1 that comes in evil
+group by w_t.code,w_t.power,w_p.age
+) as inner_table
+inner join wands on inner_table.code=wands.code and inner_table.power=wands.power and inner_table.coins=wands.coins_needed
+order by inner_table.power desc,inner_table.age desc
+;
+
+
+
+
+

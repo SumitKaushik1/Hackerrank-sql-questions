@@ -1,0 +1,50 @@
+/*
+Enter your query here.
+*/
+
+
+
+/* it means count numbers of records in the challenge_id column of challenge table , we can write like also like count(c.hacker_id)-->it means count number of records in the hacker_id column in the challenge table*/
+
+
+/*WITH cte AS 
+(
+  SELECT s.hacker_id, s.name, COUNT(*) AS total
+  FROM Hackers s
+  INNER JOIN Challenges c ON c.hacker_id = s.hacker_id
+  GROUP BY s.hacker_id, s.name
+  ORDER BY COUNT(*) DESC, s.hacker_id
+)
+SELECT c1.hacker_id, c1.name, c1.total
+FROM cte c1
+WHERE c1.total=(SELECT MAX(total) FROM cte) OR
+     (SELECT COUNT(*) FROM cte c2 WHERE c2.total=c1.total)=1
+*/
+
+
+
+with  cte As(
+select c.hacker_id as hacker_id,h.name as name,count(c.challenge_id) as total
+from challenges c inner join hackers h using(hacker_id)
+group by c.hacker_id,h.name
+order by count(c.hacker_id) desc,c.hacker_id asc
+)
+select c1.hacker_id,c1.name,c1.total
+from cte c1
+
+
+-- for displayign consider two condition 
+-- first in the where clause find the hacker which has created the maximum number of challenges  
+-- if hacker is not that which has created maximum number of challenges then 
+-- make sure that hacker make only one challenge 
+where (c1.total=(select max(total) from cte))
+-- eg 50 =50 is okay  ie 1 b/z 50 is max then it will not go to the or side 
+-- eg 40 =50 is not okay ie 0 then it will go on or 2nd side
+or
+-- c2.total=40; then all the hackers have the number of challenges created only 1 then consider that hacker 
+(select count(*) from cte c2 where c2.total=c1.total)=1
+
+;
+
+
+ 

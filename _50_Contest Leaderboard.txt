@@ -1,0 +1,78 @@
+/*
+Enter your query here.
+
+
+cte is not working here so we have to write in a subquery way 
+
+with score_max as(
+    select 
+        scl.hacker_id, 
+        name, 
+        challenge_id,
+        max(score) max_score
+    from submissions scl
+    left join hackers hcl
+    on scl.hacker_id = hcl.hacker_id
+    group by 1, 2, 3
+)
+select hacker_id, name, sum(max_score) total_score
+from score_max
+group by 1, 2
+having total_score != 0
+order by 3 desc, 1;
+
+
+
+
+select hacker_id, name, sum(max_score) total_score
+from (select 
+        scl.hacker_id, 
+        name, 
+        challenge_id,
+        max(score) max_score
+    from submissions scl
+    left join hackers hcl
+    on scl.hacker_id = hcl.hacker_id
+    group by 1, 2, 3
+    ) score_max
+group by 1, 2
+having total_score != 0
+order by 3 desc, 1;
+*/
+
+
+
+
+
+
+
+
+--  my work >>>>note the with clause is not working so use the concept of subquery 
+/*with  cte(
+    
+ select s.hacker_id as hacker_id,h.name as name,max(s.score) as score
+from submissions s inner join  hackers h using(hacker_id)
+group by s.hacker_id,h.name,s.challenge_id
+)    
+
+select cte.hacker_id,cte.name ,sum(cte.score)
+from cte 
+group by cte.hacker_id,cte.name
+having sum(cte.score)>0
+order by cte.score desc, cte.hacker_id asc
+;
+*/
+
+
+select cte.s_hacker_id ,cte.h_name ,sum(cte.s_max_score) as sum
+from (
+ select s.hacker_id as s_hacker_id,h.name as h_name,max(s.score) as s_max_score
+from submissions s inner join  hackers h using(hacker_id)
+group by s.hacker_id,h.name,s.challenge_id
+) cte 
+group by cte.s_hacker_id,cte.h_name
+having sum(cte.s_max_score)>0
+ -- order si supplied on the final answer tehn you can use the select query
+order by sum desc,cte.s_hacker_id asc
+;
+
